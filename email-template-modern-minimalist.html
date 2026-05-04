@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novedades de la Plataforma</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset ─────────────────────────────────────────────── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #f0f0ee;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Variables ──────────────────────────────────────────── */
+    :root {
+      --charcoal:   #36454f;
+      --slate:      #708090;
+      --light-gray: #d3d3d3;
+      --off-white:  #f7f7f5;
+      --white:      #ffffff;
+      --accent:     #36454f;
+    }
+
+    /* ─── Wrapper ────────────────────────────────────────────── */
+    .email-wrapper {
+      max-width: 620px;
+      margin: 40px auto;
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+    }
+
+    /* ─── Header ─────────────────────────────────────────────── */
+    .header {
+      background: var(--charcoal);
+      padding: 48px 52px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 40px solid rgba(255,255,255,0.05);
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: 30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 30px solid rgba(255,255,255,0.04);
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.15;
+      color: var(--white);
+      letter-spacing: -1px;
+      position: relative;
+      z-index: 1;
+    }
+    .header h1 em {
+      font-style: normal;
+      color: var(--light-gray);
+    }
+
+    small.header-date {
+      font-size: 12px;
+      color: var(--off-white);
+      margin-top: 12px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    /* ─── Intro ──────────────────────────────────────────────── */
+    .intro {
+      padding: 44px 52px 36px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .intro p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--slate);
+    }
+    .intro p strong {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    /* ─── Section label ──────────────────────────────────────── */
+    .section-label {
+      padding: 32px 52px 0;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    /* ─── Feature cards ──────────────────────────────────────── */
+    .features {
+      padding: 20px 52px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .feature-card {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--light-gray);
+      align-items: flex-start;
+    }
+    .feature-card:last-child { border-bottom: none; }
+    .feature-number {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      color: var(--light-gray);
+      letter-spacing: 1px;
+      min-width: 28px;
+      padding-top: 4px;
+    }
+    .feature-content { flex: 1; }
+    .feature-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--slate);
+    }
+    .guide-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: #6a994e;
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* ─── CTA ────────────────────────────────────────────────── */
+    .cta-section {
+      padding: 0 52px 52px;
+      text-align: center;
+    }
+    .cta-section p {
+      font-size: 14px;
+      color: var(--slate);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--charcoal);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 40px;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover { background: #4a6070; }
+
+    /* ─── Divider ────────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--light-gray);
+      margin: 0 52px;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    .footer {
+      padding: 32px 52px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      color: var(--slate);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+    .footer-links a:hover { color: var(--charcoal); }
+
+    .footer-legal {
+      padding: 0 52px 32px;
+      font-size: 11px;
+      color: #aaa;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .email-wrapper { margin: 0; }
+      .header, .intro, .features, .cta-section, .divider,
+      .highlight-block, .footer, .footer-legal, .section-label {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .highlight-block { margin: 0 24px 36px; }
+      .header h1 { font-size: 26px; }
+      .footer { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">
+      <img src="https://cm-santamarta.s3.us-east-2.amazonaws.com/Multimedia/images/LOGO-ZES.png" alt="Logo" width="120" />
+    </div>
+    <h1>Nuevas mejoras y características disponibles en Plataforma Catastral</h1>
+    <small class="header-date">Mayo 2026</small>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>
+      Hola, <strong>Estimado usuario</strong>.<br>
+      En esta actualización incorporamos nuevas funcionalidades y mejoras. 
+      A continuación, detallamos los cambios implementados y guías de usos para cada una de ellas.
+    </p>
+  </div>
+
+  <div class="features">
+
+    <div class="feature-card">
+      <span class="feature-number">01</span>
+      <div class="feature-content">
+        <h3 class="feature-title">Chat de soporte técnico integrado a plataforma</h3>
+        <img src="https://cm-santamarta.s3.us-east-2.amazonaws.com/Multimedia/images/supp-chat-screenshot.png" alt="Chat de soporte técnico" style="width: 85%; margin: 12px 0; border-radius: 6px; border: 1px solid var(--light-gray);" />
+        <p class="feature-desc">
+          Ahora puedes comunicarte directamente con nuestro equipo de soporte desde la plataforma. 
+          El nuevo chat en vivo te permite recibir asistencia en tiempo real sin salir de tu entorno de trabajo.
+        </p>
+        <a href="https://zessas.atlassian.net/wiki/spaces/CATSUP/pages/433061890/Gu+a+para+usar+el+chat+de+soporte." target="_blank" class="guide-tag">Guía de uso</a>
+      </div>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-number">02</span>
+      <div class="feature-content">
+        <h3 class="feature-title">Formulario de Colindantes en el estado "Cargar Cartografía"</h3>
+        <img src="https://cm-santamarta.s3.us-east-2.amazonaws.com/Multimedia/images/form-colindantes.png" alt="Formulario de Colindantes" style="width: 100%; margin: 12px 0; border-radius: 6px; border: 1px solid var(--light-gray);" />
+        <p class="feature-desc">
+          El nuevo formulario permite registrar información de colindantes durante el proceso de carga de cartografía. 
+          Lo que facilita la gestión de datos y mejora la precisión en la representación de límites y áreas.
+        </p>
+        <a href="https://zessas.atlassian.net/wiki/spaces/CATSUP/pages/422117377/Gu+a+Formulario+Colindantes+en+Cargar+Cartograf+a+GIS" target="_blank" class="guide-tag">Guía de uso</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <p>
+      Todas las actualizaciones ya están activas en la plataforma.<br>
+    </p>
+    <a href="https://uaecm-santamarta.zessas.com/login" class="cta-btn" target="_blank">Acceder a la plataforma</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-links">
+      <a href="https://api.whatsapp.com/send?phone=573042238291" target="_blank">Canal de WhatsApp</a>
+      <a href="https://zessas.atlassian.net/servicedesk/customer/portal/4" target="_blank">Soporte</a>
+      <a href="https://zessas.atlassian.net/servicedesk/customer/portals" target="_blank">Documentación</a>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <br>© 2026 · <a href="mailto:soportetecnologico@zessas.com" target="_blank">soportetecnologico@zessas.com</a>
+  </div>
+</div>
+
+</body>
+</html>
